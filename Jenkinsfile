@@ -1,5 +1,8 @@
 pipeline {
     agent any
+    environment {
+    DOCKER_EXE = 'C:\\Users\\SANDESH\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
+}
 
     stages {
 
@@ -31,13 +34,13 @@ pipeline {
 
         stage('Check Docker') {
             steps {
-                bat 'docker version'
+                bat '"%DOCKER_EXE%" version'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t devops-cloud-app:%BUILD_NUMBER% .'
+                bat '"%DOCKER_EXE%" build -t devops-cloud-app:%BUILD_NUMBER% .'
             }
         }
     }
