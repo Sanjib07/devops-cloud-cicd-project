@@ -16,5 +16,5 @@ COPY app.py .
 # Expose application port
 EXPOSE 5000
 
-# Start Flask application
-CMD ["python", "app.py"]
+# Start Flask using production WSGI server
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--access-logfile", "-", "--error-logfile", "-", "app:app"]
