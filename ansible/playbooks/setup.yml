@@ -1,0 +1,17 @@
+---
+- name: DevOps Cloud Application Configuration
+  hosts: local
+  gather_facts: true
+
+  tasks:
+    - name: Display server hostname
+      ansible.builtin.debug:
+        msg: "Ansible automation is working!"
+
+    - name: Display operating system
+      ansible.builtin.debug:
+        msg: "OS: {{ ansible_facts.distribution }}"
+
+    - name: Display Python version
+      ansible.builtin.debug:
+        msg: "Python: {{ ansible_facts.python.version }}"
